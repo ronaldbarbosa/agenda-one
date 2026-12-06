@@ -1,0 +1,106 @@
+.auth-form-area .eyebrow {
+  margin: 0 0 12px;
+  color: #5c6fdf;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+.auth-form-area h1 {
+  margin: 0;
+  color: #16223b;
+  font-size: clamp(38px, 4.1vw, 48px);
+  font-weight: 650;
+  letter-spacing: -2.3px;
+  line-height: 1.08;
+}
+.auth-form-area .form-intro {
+  max-width: 360px;
+  margin: 15px 0 30px;
+  color: #72809a;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.auth-form-area .auth-form {
+  display: grid;
+  gap: 19px;
+}
+.auth-form-area .field {
+  display: grid;
+  gap: 8px;
+}
+.auth-form-area .field label {
+  color: #26344e;
+  font-size: 13px;
+  font-weight: 610;
+}
+.auth-form-area .field-error {
+  color: #bb3f50;
+  font-size: 12px;
+}
+.auth-form-area .field .p-inputtext,
+.auth-form-area .field .p-password-input {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid #dce3ed;
+  border-radius: 9px;
+  background: #fbfcfe;
+  color: #1d2940;
+  font-size: 14px;
+  box-shadow: none;
+}
+.auth-form-area .field .p-inputtext::placeholder,
+.auth-form-area .field .p-password-input::placeholder {
+  color: #a1abbb;
+}
+.auth-form-area .field .p-inputtext:enabled:focus,
+.auth-form-area .field .p-password-input:enabled:focus {
+  border-color: #6478e4;
+  box-shadow: 0 0 0 3px rgb(100 120 228 / 12%);
+}
+.auth-form-area .field .p-password {
+  display: flex;
+  width: 100%;
+}
+.auth-form-area .field .p-password-toggle-mask-icon {
+  width: 17px;
+  color: #8793a8;
+}
+.auth-form-area .submit-button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 5px;
+  border: 0;
+  border-radius: 9px;
+  background: #4e62d9;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 640;
+  box-shadow: 0 5px 12px rgb(78 98 217 / 17%);
+}
+.auth-form-area .submit-button:not(:disabled):hover {
+  background: #3f52c6;
+}
+.auth-form-area .switch-prompt {
+  margin: 25px 0 0;
+  color: #77839a;
+  text-align: center;
+  font-size: 13px;
+}
+.auth-form-area .text-button {
+  margin-left: 4px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #4e62d9;
+  font-weight: 650;
+  cursor: pointer;
+}
+.auth-form-area .text-button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.auth-form-area .form-message {
+  margin-bottom: 18px;
+  border-radius: 9px;
+  font-size: 13px;
+}

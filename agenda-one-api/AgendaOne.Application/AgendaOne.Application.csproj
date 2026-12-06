@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+      <ProjectReference Include="..\AgendaOne.Domain\AgendaOne.Domain.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Features\Agendas\Commands\AtualizarAgenda\" />
+      <Folder Include="Features\Agendas\Commands\CompartilharAgenda\" />
+      <Folder Include="Features\Agendas\Commands\RemoverAgenda\" />
+      <Folder Include="Features\Agendas\Commands\RevogarCompartilhamentoAgenda\" />
+      <Folder Include="Features\Agendas\Queries\ObterAgenda\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="FluentValidation" Version="12.2.0" />
+      <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
+      <PackageReference Include="MediatR" Version="12.5.0" />
+    </ItemGroup>
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+</Project>

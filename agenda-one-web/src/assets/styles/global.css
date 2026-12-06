@@ -1,0 +1,49 @@
+:root {
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  color: #16223b;
+  background: #f4f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+button,
+input {
+  font: inherit;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #6f82f5;
+  outline-offset: 3px;
+}
+.p-dialog .p-message,
+.form-message {
+  margin-bottom: 18px;
+}
+@media (max-width: 780px) {
+  .auth-form-area h1 {
+    font-size: 43px;
+  }
+}
+@media (max-width: 400px) {
+  .auth-form-area h1 {
+    font-size: 39px;
+  }
+}
