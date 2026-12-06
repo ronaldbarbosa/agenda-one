@@ -19,7 +19,41 @@ A API também possui expurgo periódico de dados excluídos e logs estruturados.
 - Node.js 22.18+ ou 24.12+
 - npm
 - PostgreSQL 17+ (local ou via Docker)
-- Docker para os testes de integração da API
+- Docker e Docker Compose para os testes de integração e para rodar tudo em containers
+
+## Como rodar tudo com Docker
+
+O Compose sobe o PostgreSQL, a API e a web (build estático servido pelo nginx):
+
+```bash
+# opcional: ajustar portas, credenciais e licença do PrimeVue
+cp .env.example .env
+
+docker compose up --build -d
+```
+
+A API aplica as migrations automaticamente na inicialização.
+
+| Serviço | URL |
+| --- | --- |
+| Web | `http://localhost:8080` |
+| API/Swagger | `http://localhost:5158/swagger` |
+| PostgreSQL | `localhost:5432` |
+
+Comandos úteis:
+
+```bash
+docker compose ps
+docker compose logs -f
+docker compose down
+
+# remove também o volume do banco
+docker compose down -v
+```
+
+As configurações de JWT, Feriados e Web Push continuam vindo do `appsettings.json`.
+Para sobrescrever em produção, defina variáveis de ambiente no Compose ou em um
+`.env` não versionado. Web Push exige HTTPS fora de `localhost`.
 
 ## Banco de dados
 

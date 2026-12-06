@@ -176,7 +176,8 @@ describe('apiRequest', () => {
     )
     expect(chamadasRenovacao).toHaveLength(1)
     const chamadaAgendas = fetchMock.mock.calls.find(([url]) => url === '/api/agendas')!
-    expect(new Headers(chamadaAgendas[1]?.headers).get('Authorization')).toBe('Bearer novo-jwt')
+    const opcoesAgendas = chamadaAgendas[1] as RequestInit | undefined
+    expect(new Headers(opcoesAgendas?.headers).get('Authorization')).toBe('Bearer novo-jwt')
   })
 
   it('renova token e repete requisição em 401 quando há token de renovação válido', async () => {

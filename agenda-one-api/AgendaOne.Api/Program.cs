@@ -3,6 +3,8 @@ using AgendaOne.Api.Middlewares;
 using AgendaOne.Api.Servicos;
 using AgendaOne.Application;
 using AgendaOne.Infrastructure;
+using AgendaOne.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -24,6 +26,13 @@ builder.Services.AddOpenApi(options =>
 
 var app = builder.Build();
 
+if (app.Configuration.GetValue<bool>("AplicarMigrationsAoIniciar"))
+{
+    using var scope = app.Services.CreateScope();
+    var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await dbContext.Database.MigrateAsync();
+}
+
 app.UseMiddleware<RequestLoggingScopeMiddleware>();
 app.UseMiddleware<ExceptionMiddleware>();
 
@@ -34,7 +43,10 @@ app.UseSwaggerUI(options =>
     options.SwaggerEndpoint("/openapi/v1.json", "v1");
 });
 
-app.UseHttpsRedirection();
+if (app.Configuration.GetValue("HttpsRedirection:Habilitado", true))
+{
+    app.UseHttpsRedirection();
+}
 
 app.UseAuthentication();
 
