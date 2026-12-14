@@ -143,4 +143,3 @@ npm run lint
   - [`REQUISITOS.md`](agenda-one-web/REQUISITOS.md)
   - [`RECURSOS.md`](agenda-one-web/RECURSOS.md)
   - [`RASTREABILIDADE.md`](agenda-one-web/RASTREABILIDADE.md)
-- [`TESTES_MANUAIS.md`](TESTES_MANUAIS.md)
